@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101114">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="Private, on-device video cutout overlay editor.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./assets/icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+  <title>PocketSwap</title>
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div class="brand"><div class="brandmark">P</div><div><h1>PocketSwap</h1><p>On-device video overlay studio</p></div></div>
+      <span class="local-pill"><i></i> LOCAL PROCESSING</span>
+    </header>
+
+    <section class="intro">
+      <div class="eyebrow">NO CLOUD GENERATION · NO API FEES</div>
+      <h2>Put your cutout<br><em>in the video.</em></h2>
+      <p>Track a person in a clip, then place your own cutout over their silhouette. Everything runs in this browser.</p>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><span class="step">01</span><div><h3>Choose a video</h3><p>Use a clip from Photos or Files.</p></div></div>
+      <label class="upload" for="videoFile"><span class="upload-icon">▶</span><span><b>Choose video</b><small>MP4 or MOV · start with 5–15 seconds</small></span><span class="chev">＋</span></label>
+      <input id="videoFile" type="file" accept="video/*" hidden>
+      <div class="field-row">
+        <input id="tiktokUrl" type="url" placeholder="Paste a TikTok link (optional)">
+        <button id="openTikTok" class="secondary">Open</button>
+      </div>
+      <p class="hint">TikTok links cannot reliably be imported directly in Safari. Open the link, save the video if the creator allows it, then select it above.</p>
+      <div id="videoInfo" class="file-info"></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><span class="step">02</span><div><h3>Choose your replacement</h3><p>A clear, full-body image works best.</p></div></div>
+      <label class="upload" for="imageFile"><span class="upload-icon">✧</span><span><b>Choose image</b><small>PNG, JPG or WebP · transparent PNG preferred</small></span><span class="chev">＋</span></label>
+      <input id="imageFile" type="file" accept="image/*" hidden>
+      <div class="image-preview-wrap"><img id="imagePreview" alt="Replacement preview" hidden><span id="imagePlaceholder">Your replacement image preview will appear here</span></div>
+      <p class="hint">The app attempts automatic background removal. Results vary with busy backgrounds, hair, and overlapping objects.</p>
+    </section>
+
+    <section class="panel controls">
+      <div class="section-head"><span class="step">03</span><div><h3>Overlay settings</h3><p>Fine-tune the cutout placement.</p></div></div>
+      <label class="control-label">Scale <output id="scaleValue">100%</output></label>
+      <input id="scale" type="range" min="60" max="150" value="100">
+      <label class="control-label">Vertical offset <output id="offsetValue">0%</output></label>
+      <input id="offset" type="range" min="-25" max="25" value="0">
+      <label class="check"><input id="removeBg" type="checkbox" checked> Automatically remove replacement image background</label>
+      <label class="check"><input id="showGuide" type="checkbox"> Show tracking guide in preview</label>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><span class="step">04</span><div><h3>Preview & export</h3><p>Export is rendered in real time on your iPhone.</p></div></div>
+      <div class="preview">
+        <video id="sourceVideo" playsinline muted controls></video>
+        <canvas id="previewCanvas" hidden></canvas>
+        <div id="previewEmpty">Your video preview will appear here</div>
+      </div>
+      <div class="actions">
+        <button id="previewBtn" class="secondary" disabled>Preview overlay</button>
+        <button id="exportBtn" class="primary" disabled>Export video <span>↗</span></button>
+      </div>
+      <div class="progress-wrap" id="progressWrap" hidden><div class="progress-track"><div id="progressBar"></div></div><div class="progress-copy"><span id="status">Preparing…</span><span id="progressText">0%</span></div></div>
+      <a id="downloadLink" class="download" hidden>Save finished video</a>
+      <p class="hint warning">Phone browsers may pause long jobs or run out of memory. Keep Safari open, prevent screen lock, and start with short clips. Export format depends on iOS Safari support.</p>
+    </section>
+
+    <footer><span>PocketSwap · v0.1</span><span>Media stays on your device</span></footer>
+  </main>
+  <video id="workVideo" playsinline muted hidden></video>
+  <canvas id="workCanvas" hidden></canvas>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
